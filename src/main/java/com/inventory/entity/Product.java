@@ -1,8 +1,6 @@
 package com.inventory.entity;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -11,7 +9,6 @@ import jakarta.persistence.Table;
 public class Product {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
     private String name;
@@ -19,19 +16,16 @@ public class Product {
     private double price;
     private int quantity;
 
-    // Default constructor (Hibernate ki mandatory)
     public Product() {
     }
 
-    // Parameterized constructor
-    public Product(String name, String description, double price, int quantity) {
+    public Product(int id, String name, String description, double price, int quantity) {
+        this.id = id;
         this.name = name;
         this.description = description;
         this.price = price;
         this.quantity = quantity;
     }
-
-    // Getters and Setters
 
     public int getId() {
         return id;
@@ -72,6 +66,14 @@ public class Product {
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
+
+    
+    @Override
+    public String toString() {
+        return "Product [id=" + id +
+               ", name=" + name +
+               ", description=" + description +
+               ", price=" + price +
+               ", quantity=" + quantity + "]";
+    }
 }
-
-
